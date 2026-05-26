@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dava Wildan | Digital Content Creator & Communication Enthusiast</title>
+  
+  <!-- Modern Google Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* CSS custom variables defining the design system */
+    :root {
+      --bg-dark: #0b0f19;
+      --bg-card: #151c2c;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --primary: #6366f1; /* Indigo */
+      --primary-hover: #4f46e5;
+      --accent: #10b981; /* Emerald */
+      --accent-hover: #059669;
+      --gmail-color: #ea4335;
+      --whatsapp-color: #25d366;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --font-body: 'Outfit', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-dark);
+      background-image: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(16, 185, 129, 0.05) 0%, transparent 40%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Core Layout Wrapper */
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      background-color: rgba(11, 15, 25, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 100;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-main);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 100px 0 60px 0;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      background-color: rgba(99, 102, 241, 0.15);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 24px;
+      border: 1px solid rgba(99, 102, 241, 0.25);
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 36px auto;
+      font-size: 18px;
+      color: var(--text-muted);
+    }
+
+    /* Social Action Button Grid */
+    .cta-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 60px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      border: none;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.3);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-whatsapp {
+      background-color: rgba(37, 211, 102, 0.1);
+      color: var(--whatsapp-color);
+      border: 1px solid rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-color);
+      color: #000000;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.2);
+    }
+
+    .btn-gmail {
+      background-color: rgba(234, 67, 53, 0.1);
+      color: var(--gmail-color);
+      border: 1px solid rgba(234, 67, 53, 0.2);
+    }
+
+    .btn-gmail:hover {
+      background-color: var(--gmail-color);
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 14px rgba(234, 67, 53, 0.2);
+    }
+
+    /* Cards Layout (Services/Projects Showcase) */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 40px;
+      letter-spacing: -0.5px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 80px;
+    }
+
+    .project-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 32px;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(99, 102, 241, 0.3);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .project-icon {
+      font-size: 32px;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .project-card h3 {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .project-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .project-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+    }
+
+    /* Contact Section styling */
+    .contact-section {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 48px;
+      margin-bottom: 80px;
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    @media (max-width: 768px) {
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .contact-section {
+        padding: 32px;
+      }
+    }
+
+    .contact-info h2 {
+      font-family: var(--font-display);
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      letter-spacing: -0.5px;
+    }
+
+    .contact-info p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .info-icon {
+      width: 44px;
+      height: 44px;
+      background-color: rgba(99, 102, 241, 0.1);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 18px;
+    }
+
+    .info-content span {
+      display: block;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .info-content strong {
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    /* Contact Form styling */
+    .contact-form-container {
+      width: 100%;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .form-control {
+      width: 100%;
+      background-color: rgba(11, 15, 25, 0.6);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 14px 16px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      background-color: rgba(11, 15, 25, 0.8);
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 14px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.2);
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .submit-btn:disabled {
+      background-color: var(--text-muted);
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Feedback Alerts */
+    .alert {
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      font-weight: 500;
+      display: none;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .alert-success {
+      background-color: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: var(--accent);
+      display: flex;
+    }
+
+    .alert-danger {
+      background-color: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #ef4444;
+      display: flex;
+    }
+
+    /* Footer styling */
+    footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid var(--border-color);
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    footer p span {
+      color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-container">
+      <a href="#" class="logo">Dava<span>Wildan</span></a>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+</section>
+  <!-- Hero Section -->
+   </div>
+
+  </div>
+  <section class="container hero">
+
+  <div class="hero-left">
+
+    <div class="hero-badge">
+      <i class="fa-solid fa-code" style="margin-right: 8px;"></i>
+      Available for Freelance & Full-time Roles
+    </div>
+
+    <h1>
+      Hi, I'm Dava. A Digital Content Creator &
+      <br>
+      <span>Communication Enthusiast</span>
+    </h1>
+
+    <p>
+      Digital Content & Communication Enthusiast with experience in content
+      creation, social media management, and marketplace-related activities.
+      Adaptable, detail-oriented, and eager to grow through creative,
+      marketing, and operational opportunities.
+    </p>
+
+    <div class="cta-buttons">
+      <a href="#contact" class="btn btn-primary">
+        <i class="fa-solid fa-paper-plane"></i> Send Message
+      </a>
+
+      <a href="https://api.whatsapp.com/send/?phone=6285156861973&text&type=phone_number&app_absent=0"
+         target="_blank"
+         rel="noopener noreferrer"
+         class="btn btn-whatsapp">
+        <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+      </a>
+
+      <a href="https://www.linkedin.com/in/davawildan/"
+         class="btn btn-gmail">
+        <i class="fa-brands fa-linkedin-in"></i> Connect Me
+      </a>
+    </div>
+
+</section>
+
+  <!-- Services / Projects Showcase Section -->
+  <section id="services" class="container" style="padding: 40px 0 80px 0;">
+    <h2 class="section-title">What I Offer</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-desktop"></i></div>
+        <h3>Digital Content Creation</h3>
+        <p>Able to create engaging digital content for social media and online promotional purposes, including product-focused and audience-oriented content.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-brands fa-instagram"></i></div>
+        <h3>Social Media Management</h3>
+        <p>Experienced in managing and scheduling content across social media platforms while maintaining consistency and audience engagement.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-calendar-day"></i></div>
+        <h3>Content Planning</h3>
+        <p>Capable of organizing content ideas, preparing posting schedules, and adapting content based on trends and target audiences.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-video"></i></div>
+        <h3>CapCut & Basic Video Editing</h3>
+        <p>Able to edit short-form videos for promotional and social media purposes using CapCut and basic video editing techniques.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-solid fa-handshake"></i></div>
+        <h3>Communication Skills</h3>
+        <p>Strong verbal and written communication skills developed through academic background and teamwork experience.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fa-brands fa-microsoft"></i></div>
+        <h3>Microsoft Office</h3>
+        <p>Familiar with Microsoft Office tools such as Word, Excel, and PowerPoint for document preparation, basic data management, and presentation support.</p>
+        <a href="#contact" class="project-link">Inquire <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section id="contact" class="container" style="padding-bottom: 100px;">
+    <div class="contact-section">
+      <div class="contact-layout">
+        
+        <!-- Left Side: Informative contact guidelines -->
+        <div class="contact-info">
+          <h2>You can contact me</h2>
+          <p>Fill out the contact form, or reach out instantly using the social links. I usually reply within 24 business hours.</p>
+          
+          <ul class="info-list">
+            <li class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="info-content">
+                <span>Direct Email</span>
+                <strong>davawildan32@gmail.com</strong>
+              </div>
+            </li>
+            <li class="info-item">
+              <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div class="info-content">
+                <span>Location</span>
+                <strong>Trenggalek, Jawa Timur</strong>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Right Side: Interactive AJAX Form -->
+        <div class="contact-form-container">
+          
+          <!-- Alerts for showing backend validation/success states -->
+          <div id="successAlert" class="alert alert-success" style="display: none;">
+            <i class="fa-solid fa-circle-check"></i>
+            <span id="successMessage">Message submitted successfully!</span>
+          </div>
+
+          <div id="errorAlert" class="alert alert-danger" style="display: none;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <span id="errorMessage">An error occurred. Please try again.</span>
+          </div>
+
+          <form id="portfolioContactForm">
+            <div class="form-group">
+              <label for="formName">Full Name</label>
+              <input type="text" id="formName" class="form-control" placeholder="Kevin Hart" required maxlength="100">
+            </div>
+
+            <div class="form-group">
+              <label for="formEmail">Email Address</label>
+              <input type="email" id="formEmail" class="form-control" placeholder="john@example.com" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formMessage">Message</label>
+              <textarea id="formMessage" class="form-control" placeholder="describe the purpose, schedule and query..." required maxlength="2000"></textarea>
+            </div>
+
+            <button type="submit" id="formSubmitBtn" class="submit-btn">
+              <span>Send Message</span> <i class="fa-solid fa-paper-plane"></i>
+            </button>
+          </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 Dava Wildan. Built with <span>Love, Kind & Full of Hearth</span></p>
+    </div>
+  </footer>
+
+  <!-- AJAX script to submit to Express Backend API -->
+  <script>
+    const form = document.getElementById('portfolioContactForm');
+    const submitBtn = document.getElementById('formSubmitBtn');
+    const successAlert = document.getElementById('successAlert');
+    const successMessage = document.getElementById('successMessage');
+    const errorAlert = document.getElementById('errorAlert');
+    const errorMessage = document.getElementById('errorMessage');
+
+    // Configure your backend API endpoint URL
+    // In development: 'http://localhost:5000/api/contact'
+    // In production: Set to your hosted backend URL (e.g. 'https://myportfolio-backend.onrender.com/api/contact')
+    const BACKEND_API_URL = 'http://localhost:5000/api/contact';
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      // Clear alerts and disable submit button
+      successAlert.style.display = 'none';
+      errorAlert.style.display = 'none';
+      submitBtn.disabled = true;
+      submitBtn.querySelector('span').innerText = 'Sending...';
+
+      // Capture inputs
+      const payload = {
+        name: document.getElementById('formName').value.trim(),
+        email: document.getElementById('formEmail').value.trim(),
+        message: document.getElementById('formMessage').value.trim()
+      };
+
+      try {
+        const response = await fetch(BACKEND_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const result = await response.json();
+
+        if (response.ok && result.success) {
+          // Success Response
+          successMessage.innerText = result.message;
+          successAlert.style.display = 'flex';
+          form.reset();
+        } else {
+          // Validation Error or Rate Limit or Server Error
+          if (result.errors && result.errors.length > 0) {
+            // Display first validation message returned by express-validator
+            errorMessage.innerText = `Error: ${result.errors[0].message} (Field: ${result.errors[0].field})`;
+          } else {
+            errorMessage.innerText = result.message || 'Failed to submit form. Please check your data.';
+          }
+          errorAlert.style.display = 'flex';
+        }
+      } catch (networkError) {
+        // Network failures (e.g. backend server is not running)
+        errorMessage.innerText = 'Unable to connect to the backend server. Please verify your Node server is running on port 5000.';
+        errorAlert.style.display = 'flex';
+        console.error('Connection error:', networkError);
+      } finally {
+        // Restore submit button
+        submitBtn.disabled = false;
+        submitBtn.querySelector('span').innerText = 'Send Message';
+      }
+    });
+  </script>
+</body>
+</html>
